@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# AI agent and design skills
+.agents/
+.taste-skill/
+skills-lock.json
+.taste-skill/chrome-*/
+
+# Logs
+*.log

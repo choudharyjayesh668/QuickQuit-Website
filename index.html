@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-type="software" data-radius="soft" data-buttons="arrow" data-motion>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <meta name="theme-color" content="#18191b">
+    <script>
+      try {
+        if (localStorage.getItem('quickquit-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff'
+        }
+      } catch {}
+    </script>
+    <title>QuickQuit — Quit your Mac apps with one shortcut</title>
+    <meta name="description" content="QuickQuit is an open-source macOS utility that asks your Dock apps to quit with Control + Shift + Q and keeps the apps you choose open.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QuickQuit — Quit your Mac apps with one shortcut">
+    <meta property="og:description" content="A native macOS utility for quitting apps together while keeping normal save prompts and the apps you choose.">
+    <meta property="og:image" content="%BASE_URL%media/share.jpg">
+    <meta property="og:image:alt" content="QuickQuit for macOS and its Keep Open settings window">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/media/icon.png?v=2">
+    <link rel="stylesheet" href="%BASE_URL%taste/motion.css">
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  </head>
+  <body>
+    <!-- Graphite and safety orange / Reddit Sans and JetBrains Mono / collage / paired surfaces / arrow CTA / iris and type moments. -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
