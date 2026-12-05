@@ -36,7 +36,7 @@ The visual rhythm comes from the change from lit hero to light editorial panels,
 | Section | Role and asset |
 | --- | --- |
 | Quit your Mac apps with one shortcut | Split hero with tactile Ctrl/Shift/Q, short npm command, macOS compatibility, total npm downloads, logo and compact screenshot |
-| The shortcut in action | The actual 23-second screen recording with its matching poster and native controls, directly below the hero |
+| The shortcut in action | An 18-second demo cut from a real screen recording of QuickQuit, composed in Three.js with 3D shortcut keys and interface sound, directly below the hero |
 | How the shortcut works | Four steps and the supplied workflow illustration, with live text covering unsaved work and system exclusions |
 | Apps to keep open | Minimized Settings screenshot alongside Keep Open search, optional Finder window closing, launch at login and local settings |
 | Install QuickQuit | Accessible npm/Bun/GitHub/ZIP tabs, commands, prerequisites, updates, uninstall instructions and signing permissions |
@@ -70,3 +70,9 @@ The production page was captured and inspected in Brave at 1440 × 900, 1280 × 
 Taste Skill reported `GATE: OPEN 12` after three rounds. The open checks concern full-screen section heights and neighboring headings around the compact project, FAQ, footer and mobile demo, the project introduction's column edge, and a heading-language heuristic. The installation terminal, GitHub project panel and text-led FAQ each have one documented waiver for their visual treatment. Full findings are in `.taste-skill/gate.json`. On the production preview the performance audit had zero failures, with warnings for image sizing, icon loading and desktop layout shift during the scroll audit. It measured 0.000 layout shift at initial load and found zero broken requests.
 
 The npm package page returned a Cloudflare challenge during automated checking. The npm registry and integrity-checked tarball independently confirmed version 1.3.0. All GitHub destinations, including the source ZIP, responded successfully.
+
+## Demo video
+
+`public/media/demo.mp4` comes from a real 22-second screen recording made on December 5, 2026, without blur. Two Chrome windows (fresh profiles, on the QuickQuit GitHub repository and its releases page), two Finder windows, an unsaved TextEdit document and Calculator are open. QuickQuit Settings shows Calculator on the Keep Open list. A real Control + Shift + Q press quits Chrome, closes the Finder windows while Finder keeps running, and makes TextEdit ask about its document, which is deleted. Only Calculator stays open. `video/compose.js` places the recording on a 3D screen over the site's graphite and rust ground. It adds the camera framing, the tactile Control, Shift and Q keys at the moment of the press, and orange rings on the kept app. `video/sound.mjs` synthesizes a 96 BPM music bed (electric piano, bass, kick and hats) plus the clicks, key presses, quit whooshes, save alert and closing chime from the same `video/timeline.js` events. `npm run video` renders every frame in headless Chrome and encodes the H.264/AAC file and its WebP poster.
+
+The raw take and its frames stay in the ignored `video/.cache` folder. To re-render, extract them with `ffmpeg -i video/.cache/take.mov -vf "fps=30,trim=start=0.9:end=17.3,setpts=PTS-STARTPTS,scale=2560:-2" -q:v 2 video/.cache/frames/%04d.jpg`. A new take needs its event times and window regions measured again in `timeline.js`.

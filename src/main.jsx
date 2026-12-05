@@ -4,7 +4,7 @@ import './styles.css'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  AppWindow, ArrowDown, ArrowUpRight, CodeXml, Download,
+  AppWindow, ArrowDown, ArrowUpRight, CodeXml, Download, FileText, Folder,
   Laptop, ListFilter, LockKeyhole, Plus, Power, Star,
 } from 'lucide-react'
 import { Brand, Command, ExternalLink, Header, Installation, InstallLink, media, Shortcut } from './components'
@@ -21,7 +21,6 @@ function Hero() {
   return <section className="hero hero--collage" data-enter aria-labelledby="hero-title">
     <div className="wrap">
       <div className="hero-text hero-grid">
-        <HeroDownloads />
         <div className="hero-copy">
           <p className="platform-label"><span aria-hidden="true" /> Native macOS utility</p>
           <h1 id="hero-title" data-enter-whole>Quit your Mac apps<br className="desktop-break" /> with one shortcut<span className="title-period">.</span></h1>
@@ -33,6 +32,7 @@ function Hero() {
           </div>
           <Command value={npmInstall} compact label="npm install command" />
           <p className="compatibility"><Laptop size={16} aria-hidden="true" /> macOS 13+ · Apple silicon &amp; Intel</p>
+          <DownloadStat />
         </div>
         <div className="hero-stage app-frame" data-visual data-enter-media>
           <img className="hero-window" src={media('compact.webp')} alt="QuickQuit’s compact Settings window with a searchable list of apps and the Finder window option" width="972" height="1276" fetchPriority="high" data-source="QuickQuit" data-subject="QuickQuit Settings" />
@@ -44,10 +44,10 @@ function Hero() {
 }
 
 const features = [
-  [ListFilter, 'Keep Open search', 'Check any installed app in Settings or toggle a running app from the Dock menu. Changes apply on the next press.'],
+  [ListFilter, 'Search apps to keep open', 'Check any installed app in Settings or toggle a running app from the Dock menu. Changes apply on the next press.'],
   [AppWindow, 'Finder window option', 'Close Finder’s windows with the shortcut and leave Finder running. The setting is off by default.'],
-  [Power, 'Launch at login', 'A per-user LaunchAgent starts QuickQuit when you sign in and relaunches it after it exits.'],
-  [LockKeyhole, 'Local settings', 'QuickQuit stores preferences on your Mac, collects no analytics and checks for updates when you ask.'],
+  [Power, 'Start QuickQuit at login', 'A per-user LaunchAgent starts QuickQuit when you sign in and relaunches it after it exits.'],
+  [LockKeyhole, 'Privacy: settings stay local', 'QuickQuit stores preferences on your Mac, collects no analytics and checks for updates when you ask.'],
 ]
 
 function Features() {
@@ -58,7 +58,7 @@ function Features() {
         <p>Leave the apps you’re still using running. QuickQuit’s native Settings window makes the list easy to change.</p>
       </div>
       <div className="feature-grid">
-        <a className="screenshot-stage app-frame" data-visual data-motion-on-view href={media('compact.webp')} aria-label="View the minimized QuickQuit Settings screenshot">
+        <a className="screenshot-stage app-frame" data-visual href={media('compact.webp')} aria-label="View the minimized QuickQuit Settings screenshot">
           <img src={media('compact.webp')} alt="Minimized QuickQuit Settings showing the app search field, Keep Open checkboxes and Finder window preference" width="972" height="1276" loading="lazy" decoding="async" data-source="QuickQuit" data-subject="QuickQuit compact Settings" />
         </a>
         <ul className="feature-list">
@@ -72,54 +72,22 @@ function Features() {
 }
 
 function Demo() {
-  const stage = useRef(null)
-
-  useEffect(() => {
-    const element = stage.current
-    let frame = 0
-    let previous = -1
-
-    function update() {
-      frame = 0
-      const top = element.getBoundingClientRect().top
-      const height = window.innerHeight
-      const progress = Math.min(1, Math.max(0, (0.95 * height - top) / (0.7 * height)))
-      if (progress === previous) return
-      previous = progress
-      element.style.setProperty('--demo-turn', progress === 1 ? 'none' : `perspective(1200px) rotateX(${58 * (1 - progress)}deg)`)
-      element.style.setProperty('--demo-unlit', `${100 * (1 - progress)}%`)
-    }
-
-    function scheduleUpdate() {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-
-    update()
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
   return <section className="section demo" id="demo" aria-labelledby="demo-title">
     <div className="wrap">
       <div className="section-head split">
-        <h2 id="demo-title">The shortcut in action.</h2>
+        <h2 id="demo-title">QuickQuit in action.</h2>
         <p>See the Keep Open list in Settings, then watch the other app windows close after one press.</p>
       </div>
-      <div className="demo-stage" ref={stage}>
+      <div className="demo-stage">
         <div className="video-frame" data-visual>
           <video controls playsInline preload="none" poster={media('demo-poster.webp')} width="1440" height="932"
-            aria-label="Silent QuickQuit screen recording" aria-describedby="demo-description">
+            aria-label="QuickQuit demo recording" aria-describedby="demo-description">
             <source src={media('demo.mp4')} type="video/mp4" />
             <a href={media('demo.mp4')}>Open the QuickQuit demo</a>
           </video>
         </div>
       </div>
-      <p className="sr-only" id="demo-description">The recording shows several apps open on a macOS desktop. In QuickQuit Settings, one app is on the Keep Open list. After the keyboard shortcut, the other windows disappear and the chosen app remains. QuickQuit Settings opens again at the end.</p>
+      <p className="sr-only" id="demo-description">A screen recording on a Mac with TextEdit, Chess and Calculator open. In QuickQuit Settings, a search for Calculator shows it checked on the Keep Open list. Control, Shift and Q are pressed. Chess quits, TextEdit asks whether to keep its unsaved document and the document is deleted, and only Calculator stays open. QuickQuit Settings opens again at the end. The video has interface sound effects.</p>
     </div>
   </section>
 }
@@ -135,7 +103,7 @@ function Workflow() {
   return <section className="section paper workflow" id="workflow" aria-labelledby="workflow-title">
     <div className="wrap">
       <div className="section-head">
-        <h2 id="workflow-title">How the shortcut works.</h2>
+        <h2 id="workflow-title">How QuickQuit works.</h2>
       </div>
       <div className="workflow-grid">
         <ol className="steps" data-motion-on-view>
@@ -223,47 +191,93 @@ async function fetchStat(source, signal) {
 
 const firstNpmPublishDay = '2026-11-20'
 
-function HeroDownloads() {
-  const [total, setTotal] = useState(null)
+// Daily npm downloads since the first publish. npm limits one range query, so ask one calendar year at a time.
+async function fetchDailyDownloads(signal) {
+  const endDay = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
+  const years = []
+  for (let year = Number(firstNpmPublishDay.slice(0, 4)); year <= Number(endDay.slice(0, 4)); year++) years.push(year)
+  const parts = await Promise.all(years.map(async year => {
+    const start = year === years[0] ? firstNpmPublishDay : year + '-01-01'
+    const end = year === years.at(-1) ? endDay : year + '-12-31'
+    if (start > end) return []
+    const key = 'quickquit-daily-' + year
+    try {
+      const cached = JSON.parse(localStorage.getItem(key))
+      if (Array.isArray(cached?.days) && cached.until > Date.now()) return cached.days
+    } catch {
+      // Storage may be unavailable in private browsing.
+    }
+    const response = await fetch(`https://api.npmjs.org/downloads/range/${start}:${end}/quickquit`, { signal })
+    if (!response.ok) throw new Error('npm ' + response.status)
+    const payload = await response.json()
+    const days = Array.isArray(payload.downloads) ? payload.downloads.map(day => day.downloads) : []
+    if (payload.start !== start || !days.every(n => Number.isInteger(n) && n >= 0)) throw new Error('unexpected npm range')
+    try {
+      localStorage.setItem(key, JSON.stringify({ days, until: Date.now() + 60 * 60 * 1000 }))
+    } catch {
+      // A successful response can still be displayed.
+    }
+    return days
+  }))
+  return parts.flat()
+}
+
+function useCountUp(target) {
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (target === null) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return }
+    let frame
+    const start = performance.now()
+    const step = now => {
+      const p = Math.min(1, (now - start) / 1100)
+      setValue(Math.round(target * (1 - (1 - p) ** 3)))
+      if (p < 1) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [target])
+  return value
+}
+
+function DownloadStat() {
+  const [days, setDays] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 4000)
-    const endDay = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
-    const firstYear = Number(firstNpmPublishDay.slice(0, 4))
-    const endYear = Number(endDay.slice(0, 4))
-    const requests = []
-
-    // npm limits the size of a single download query, so request one calendar year at a time.
-    for (let year = firstYear; year <= endYear; year++) {
-      const start = year === firstYear ? firstNpmPublishDay : year + '-01-01'
-      const end = year === endYear ? endDay : year + '-12-31'
-      if (start > end) continue
-      requests.push(fetchStat({
-        field: 'downloads',
-        cacheKey: 'npm-total-' + year,
-        start,
-        url: 'https://api.npmjs.org/downloads/point/' + start + ':' + end + '/quickquit',
-      }, controller.signal))
-    }
-
-    Promise.all(requests).then(counts => {
-      if (!controller.signal.aborted && counts.length && counts.every(count => count !== undefined)) {
-        setTotal(counts.reduce((sum, count) => sum + count, 0))
-      }
-    }).catch(() => {}).finally(() => window.clearTimeout(timeout))
-
+    fetchDailyDownloads(controller.signal)
+      .then(list => { if (!controller.signal.aborted && list.length) setDays(list) })
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timeout))
     return () => {
       window.clearTimeout(timeout)
       controller.abort()
     }
   }, [])
 
-  if (total === null) return null
+  const total = days ? days.reduce((sum, n) => sum + n, 0) : null
+  const shown = useCountUp(total)
+  if (!days) return null
 
-  return <a className="hero-downloads" href={packageUrl}>
-    <Download size={15} aria-hidden="true" /> <span><strong>{total.toLocaleString('en')}</strong> total npm downloads</span>
-  </a>
+  // Cumulative downloads as a rising line.
+  let running = 0
+  const points = days.map(n => (running += n))
+  const width = 200
+  const height = 44
+  const line = 'M' + points.map((v, i) => `${(i / Math.max(1, points.length - 1) * width).toFixed(1)} ${(height - 3 - v / Math.max(1, total) * (height - 6)).toFixed(1)}`).join(' L')
+
+  return <div className="download-stat">
+    <span className="sr-only">{total.toLocaleString('en')} npm downloads since November 20, 2026</span>
+    <span className="download-stat__label" aria-hidden="true"><Download size={13} /> npm downloads</span>
+    <strong className="download-stat__total" aria-hidden="true">{shown.toLocaleString('en')}</strong>
+    <svg className="download-stat__chart" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="download-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff4a1f" stopOpacity=".42" /><stop offset="1" stopColor="#ff4a1f" stopOpacity="0" /></linearGradient></defs>
+      <path d={`${line} L${width} ${height} L0 ${height} Z`} fill="url(#download-fill)" />
+      <path d={line} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+    </svg>
+    <span className="download-stat__since" aria-hidden="true">Since Nov 20, 2026</span>
+  </div>
 }
 
 function ProjectStats() {
@@ -302,17 +316,26 @@ const maintainers = [
   { name: 'Md Afanul Haque', url: 'https://github.com/md786-dotcom' },
 ]
 
+// The repository's top level at release v1.3.0, folders first as GitHub lists them.
+const repoFiles = [
+  ['Sources', true], ['Tests', true], ['Tools', true], ['assets', true], ['bin', true], ['lib', true], ['scripts', true],
+  ['build.sh'], ['test.sh'], ['package.json'], ['Install QuickQuit.command'], ['Uninstall QuickQuit.command'],
+  ['README.md'], ['CHANGELOG.md'], ['CONTRIBUTING.md'], ['SECURITY.md'], ['SUPPORT.md'], ['LICENSE'],
+]
+
 function Project() {
   return <section className="section paper project" id="open-source" aria-labelledby="project-title">
     <div className="wrap">
       <div className="section-head split">
-        <h2 id="project-title">Open source on GitHub.</h2>
+        <h2 id="project-title">QuickQuit on GitHub.</h2>
         <p>Read the implementation, report a bug, or help with the next release. QuickQuit is released under the MIT license.</p>
       </div>
       <div className="project-grid">
-        <div className="project-repository" data-visual data-motion-on-view>
-          <GitHubIcon size={32} />
-          <h3>QuickQuit</h3>
+        <div className="project-repository" data-visual data-ui data-motion-on-view>
+          <div className="repo-head"><GitHubIcon size={22} /><h3><span>choudharyjayesh668 /</span> QuickQuit</h3><span className="repo-badge">Public</span></div>
+          <ul className="repo-files" aria-label="Top-level files in the QuickQuit repository">
+            {repoFiles.map(([name, folder]) => <li key={name}>{folder ? <Folder size={16} aria-hidden="true" /> : <FileText size={16} aria-hidden="true" />}{name}</li>)}
+          </ul>
           <div className="project-links"><ExternalLink href={repository}>View repository</ExternalLink><ExternalLink href={contributing}>Contribute</ExternalLink></div>
           <ProjectStats />
         </div>
@@ -338,9 +361,10 @@ function Questions() {
     <div className="wrap faq-grid">
       <div className="section-head"><h2 id="faq-title">Common questions.</h2>
         <p>For installation issues and bug reports, see the project’s support guide.</p>
+        <div className="faq-app"><img src={media('icon.png')} width="56" height="56" alt="" loading="lazy" /><p><strong>QuickQuit 1.3.0</strong> macOS 13 or later · MIT license</p></div>
         <div className="faq-actions"><InstallLink /><ExternalLink href={support}>Get support</ExternalLink></div>
       </div>
-      <div className="faq-list" data-motion-on-view>
+      <div className="faq-list">
         {faq.map(([question, answer]) => <details key={question}>
           <summary>{question}<Plus size={18} aria-hidden="true" /></summary>
           <p>{answer}{question.startsWith('Why might') && <> <a href={repository + '#option-2-download-and-double-click'}>Read the ZIP installation notes.</a></>}</p>
@@ -359,12 +383,13 @@ function Footer() {
   return <footer className="closing">
     <div className="wrap">
       <div className="close-grid">
-        <h2>One shortcut.<br /> A cleaner workspace.</h2>
+        <div className="close-copy"><h2>One shortcut.<br /> A cleaner workspace.</h2>
         <div className="close-actions"><Command value={npmInstall} compact label="npm install command" />
           <div className="button-row"><ExternalLink href={repository}>GitHub</ExternalLink><ExternalLink href={packageUrl}>npm</ExternalLink></div>
-        </div>
+        </div></div>
+        <img className="close-icon" src={media('icon.png')} width="256" height="256" alt="QuickQuit app icon" loading="lazy" decoding="async" />
       </div>
-      <div className="footer-nav" data-motion-on-view><Brand lazy /><nav aria-label="Project links">{footerLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</nav></div>
+      <div className="footer-nav"><Brand lazy /><nav aria-label="Project links">{footerLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</nav></div>
     </div>
   </footer>
 }

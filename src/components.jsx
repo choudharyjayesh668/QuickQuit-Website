@@ -151,7 +151,7 @@ export function Installation() {
         <h2 id="installation-title">Install QuickQuit</h2>
         <p>Each method builds the Swift app on your Mac. You’ll need macOS 13 or later, a desktop login and Apple Command Line Tools with Swift 6.</p>
       </div>
-      <div className="install-console" data-visual>
+      <div className="install-console" data-visual data-ui>
         <div className="install-tabs" aria-label="Installation methods" role="tablist" data-motion-on-view
           style={{ '--active-method': active, '--method-count': methods.length }}>
           {methods.map((method, index) => <button
