@@ -21,6 +21,7 @@ function Hero() {
   return <section className="hero hero--collage" data-enter aria-labelledby="hero-title">
     <div className="wrap">
       <div className="hero-text hero-grid">
+        <DownloadStat />
         <div className="hero-copy">
           <p className="platform-label"><span aria-hidden="true" /> Native macOS utility</p>
           <h1 id="hero-title" data-enter-whole>Quit your Mac apps<br className="desktop-break" /> with one shortcut<span className="title-period">.</span></h1>
@@ -32,7 +33,6 @@ function Hero() {
           </div>
           <Command value={npmInstall} compact label="npm install command" />
           <p className="compatibility"><Laptop size={16} aria-hidden="true" /> macOS 13+ · Apple silicon &amp; Intel</p>
-          <DownloadStat />
         </div>
         <div className="hero-stage app-frame" data-visual data-enter-media>
           <img className="hero-window" src={media('compact.webp')} alt="QuickQuit’s compact Settings window with a searchable list of apps and the Finder window option" width="972" height="1276" fetchPriority="high" data-source="QuickQuit" data-subject="QuickQuit Settings" />

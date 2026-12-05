@@ -209,14 +209,14 @@ h1 { color: var(--ink); font-size: clamp(2.9rem, 0.5rem + 4.4vw, 4.45rem); line-
   filter: drop-shadow(0 18px 25px #160a087e);
 }
 .download-stat {
+  grid-column: 1 / -1;
+  justify-self: center;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "label chart" "total chart" "since chart";
-  column-gap: 22px;
+  grid-template-columns: auto auto 132px;
+  grid-template-areas: "total label chart" "total since chart";
+  column-gap: 16px;
   align-items: center;
-  max-width: 355px;
-  margin-top: 18px;
-  padding: 14px 16px 12px;
+  padding: 10px 18px 10px 16px;
   border: 1px solid #ffffff24;
   border-radius: var(--r-md);
   background: linear-gradient(160deg, #2d2725eb, #181514eb);
@@ -228,17 +228,17 @@ h1 { color: var(--ink); font-size: clamp(2.9rem, 0.5rem + 4.4vw, 4.45rem); line-
 .download-stat__label svg { color: #ff896d; }
 .download-stat__total {
   color: #fff6f2;
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 640;
   line-height: 1.1;
   letter-spacing: -.045em;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 28px #ff4a1f59;
 }
-.download-stat__chart { grid-area: chart; width: 100%; height: 54px; }
-.download-stat__label { grid-area: label; }
+.download-stat__chart { grid-area: chart; width: 100%; height: 38px; }
+.download-stat__label { grid-area: label; align-self: end; }
 .download-stat__total { grid-area: total; }
-.download-stat__since { grid-area: since; }
+.download-stat__since { grid-area: since; align-self: start; }
 .download-stat__since { color: #c9bbb5; font-size: 12px; }
 .stage-link { position: absolute; right: 18px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; color: #f0dfd9; }
 .stage-link:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -335,7 +335,6 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
 .feature-list p, .steps p { margin-top: 5px; }
 
 .section.demo {
-  padding-block-start: clamp(48px, 6vw, 86px);
   background: #1d1b1b;
   box-shadow: inset 0 1px var(--line);
 }
@@ -539,18 +538,22 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
 }
 [data-theme="light"] .closing { box-shadow: inset 0 1px var(--line); }
 
-@media (min-width: 1100px) and (min-height: 750px) {
+@media (min-width: 821px) and (min-height: 700px) {
   #features, #demo, #workflow, .internals, #installation, #open-source, #faq { min-height: 100svh; }
-  .video-frame video { width: min(100%, 900px, calc((100svh - 300px) * 1.545)); }
+  .video-frame video { width: min(100%, 900px, calc((100svh - 360px) * 1.545)); }
 }
 @media (min-width: 821px) and (max-width: 1023px) {
   .nav__bar, .nav-links { gap: 12px; }
   .nav-links { font-size: 13px; }
   .nav-actions .btn { padding-inline: 12px; }
 }
+@media (max-width: 1199px) {
+  .desktop-break { display: none; }
+  h1 { text-wrap: balance; }
+}
 @media (max-width: 1023px) {
   .hero-window { width: min(83%, 320px); }
-  .hero-stage { min-height: 510px; }
+  .hero-stage { min-height: 480px; }
   .install-maintenance, .install-notes { gap: 12px; }
 }
 @media (max-width: 820px) {
@@ -581,8 +584,8 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
   .desktop-break { display: none; }
   h1 { max-width: 13ch; text-wrap: initial; font-size: clamp(2.85rem, 1rem + 6.6vw, 4.1rem); }
   .hero-lead { max-width: 45ch; margin-top: 15px; }
-  .hero-stage { min-height: 0; height: clamp(255px, 43vw, 340px); padding: 22px; }
-  .hero-window { width: auto; height: 100%; max-height: calc(clamp(255px, 43vw, 340px) - 44px); }
+  .hero-stage { min-height: 0; height: clamp(240px, 40vw, 310px); padding: 22px; }
+  .hero-window { width: auto; height: 100%; max-height: calc(clamp(240px, 40vw, 310px) - 44px); }
   .screenshot-stage { min-height: auto; }
   .section { min-height: 100svh; }
   .feature-grid .feature-list { grid-auto-rows: auto; }
@@ -616,7 +619,7 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
   .stage-link svg { width: 13px; }
   .section { padding-block: 64px; }
   .demo { display: grid; align-content: center; min-height: 100svh; }
-  :root .download-stat { grid-template-areas: "total label"; justify-content: start; column-gap: 8px; margin-top: 10px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+  :root .download-stat { grid-template-columns: auto auto; grid-template-areas: "total label"; column-gap: 8px; padding: 6px 12px; }
   .download-stat__chart, .download-stat__since { display: none; }
   :root .download-stat__total { font-size: 15px; text-shadow: none; }
   .section-head { margin-bottom: 24px; }
@@ -632,6 +635,15 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
   .close-actions { max-width: none; justify-self: start; }
   .close-grid { padding-bottom: 40px; }
   .footer-nav { flex-direction: column; align-items: start; gap: 6px; }
+}
+@media (max-width: 560px) and (max-height: 760px) {
+  h1 { font-size: clamp(2.2rem, 0.5rem + 8.4vw, 3rem); }
+  .hero-lead { font-size: 15px; line-height: 1.5; }
+  .shortcut { margin-block: 12px; }
+  .shortcut kbd { width: 50px; height: 47px; }
+  .shortcut kbd > span { font-size: 18px; }
+  .hero-stage { height: 160px; }
+  .hero-window { max-height: 108px; }
 }
 @media (max-width: 370px) {
   .nav-actions .btn { display: none; }
