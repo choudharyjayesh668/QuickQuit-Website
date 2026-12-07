@@ -22,13 +22,50 @@
     <meta property="og:image" content="%BASE_URL%media/share.jpg">
     <meta property="og:image:alt" content="QuickQuit for macOS and its Keep Open settings window">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://quickquit.site/">
+    <link rel="alternate" type="text/markdown" href="/llms.txt">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "QuickQuit",
+        "description": "An open-source macOS utility that asks your Dock apps to quit with Control + Shift + Q and keeps the apps you choose open.",
+        "url": "https://quickquit.site/",
+        "image": "https://quickquit.site/media/share.jpg",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 13 or later",
+        "softwareVersion": "1.3.0",
+        "keywords": "quit all Mac apps, macOS utility, keyboard shortcut, Keep Open",
+        "license": "https://github.com/choudharyjayesh668/QuickQuit/blob/main/LICENSE",
+        "downloadUrl": "https://www.npmjs.com/package/quickquit",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Jayesh Choudhary", "url": "https://github.com/choudharyjayesh668" },
+        "sameAs": ["https://github.com/choudharyjayesh668/QuickQuit", "https://www.npmjs.com/package/quickquit"]
+      }
+    </script>
     <link rel="icon" type="image/png" href="/media/icon.png?v=2">
     <link rel="stylesheet" href="%BASE_URL%taste/motion.css">
     <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>
   <body>
     <!-- Graphite and safety orange / Reddit Sans and JetBrains Mono / collage / paired surfaces / arrow CTA / iris and type moments. -->
-    <div id="root"></div>
+    <!-- Static content for crawlers that run no JavaScript; React replaces it on mount. -->
+    <div id="root">
+      <main>
+        <h1>QuickQuit: quit all Mac apps with one shortcut</h1>
+        <p>QuickQuit is an open-source macOS utility that asks your open Dock apps to quit when you press Control + Shift + Q. Apps can still show their usual save dialogs, and the apps you choose stay open. It is a native Swift app for macOS 13 or later on Apple silicon and Intel Macs, released under the MIT license.</p>
+        <h2>Features</h2>
+        <ul>
+          <li>Keep Open list: search installed apps in Settings or toggle a running app from the Dock menu.</li>
+          <li>Graceful quit: each app receives the same request as choosing Quit, never a force-quit.</li>
+          <li>Optional Finder setting that closes Finder windows and leaves Finder running.</li>
+          <li>Starts at login through a per-user LaunchAgent. No analytics; settings stay on your Mac.</li>
+        </ul>
+        <h2>Install QuickQuit</h2>
+        <p>Install with npm: <code>npm install -g quickquit</code>, then check it with <code>quickquit status</code>. You can also install with Bun, from a GitHub clone or from the source ZIP. Each method builds the app on your Mac and needs Apple Command Line Tools with Swift 6.</p>
+        <p><a href="https://github.com/choudharyjayesh668/QuickQuit">Source on GitHub</a> · <a href="https://www.npmjs.com/package/quickquit">quickquit on npm</a> · <a href="/llms.txt">llms.txt</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
