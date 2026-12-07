@@ -1,6 +1,6 @@
 export const repository = 'https://github.com/choudharyjayesh668/QuickQuit'
 export const packageUrl = 'https://www.npmjs.com/package/quickquit'
-export const release = repository + '/releases/tag/v1.3.0'
+export const release = repository + '/releases/tag/v1.4.0'
 export const documentation = repository + '/blob/main/README.md'
 export const security = repository + '/blob/main/SECURITY.md'
 export const license = repository + '/blob/main/LICENSE'
@@ -57,7 +57,7 @@ export const faq = [
   ['Can I exclude specific apps?', 'Yes. Open QuickQuit settings from the Dock, search for an installed app and check it. Your choices take effect the next time you press the shortcut.'],
   ['Does it work on Intel Macs?', 'Yes. QuickQuit supports Apple silicon and Intel Macs running macOS 13 Ventura or newer. Installation requires Apple Command Line Tools with Swift 6.'],
   ['Does it require Accessibility permission?', 'The global shortcut needs neither Accessibility nor Input Monitoring. The optional Finder window setting asks for Automation permission when it first tries to close a Finder window.'],
-  ['Why does Finder remain open?', 'QuickQuit excludes Finder, the Dock, SystemUIServer and loginwindow. The optional Finder setting closes only its windows. Menu bar and background apps are also outside the quit policy.'],
+  ['Why does Finder remain open?', 'QuickQuit excludes Finder, the Dock, SystemUIServer and loginwindow. The optional Finder setting closes only its windows. Menu bar and background apps stay open unless you turn on Also quit background apps, which is off by default and respects Keep Open.'],
   ['Does it start automatically at login?', 'Yes. The installer loads a per-user LaunchAgent that starts QuickQuit at login and relaunches it after it exits. macOS may show a Background Items Added notification.'],
   ['How do I uninstall it?', 'Run quickquit uninstall before removing the npm or Bun package. For a source install, run Uninstall QuickQuit.command. The uninstaller removes the app, LaunchAgent and saved preferences.'],
   ['Why might macOS warn about developer verification?', 'The local app build uses an ad-hoc signature. It has no Developer ID signature or notarization. macOS may warn when you open the installer from the downloaded ZIP.'],

@@ -2,7 +2,7 @@ import '@fontsource-variable/reddit-sans'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import './styles.css'
 import { StrictMode, useEffect, useRef, useState } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { Analytics } from '@vercel/analytics/react'
 import {
   AppWindow, ArrowDown, ArrowUpRight, CodeXml, Download, FileText, Folder,
@@ -36,7 +36,7 @@ function Hero() {
           <p className="compatibility"><Laptop size={16} aria-hidden="true" /> macOS 13+ · Apple silicon &amp; Intel</p>
         </div>
         <div className="hero-stage app-frame" data-visual data-enter-media>
-          <img className="hero-window" src={media('compact.webp')} alt="QuickQuit’s compact Settings window with a searchable list of apps and the Finder window option" width="972" height="1276" fetchPriority="high" data-source="QuickQuit" data-subject="QuickQuit Settings" />
+          <img className="hero-window" src={media('compact.webp')} srcSet={`${media('compact-486.webp')} 486w, ${media('compact.webp')} 972w`} sizes="(max-width: 820px) 210px, 380px" alt="QuickQuit’s compact Settings window with a searchable list of apps and the Finder window option" width="972" height="1276" fetchPriority="high" data-source="QuickQuit" data-subject="QuickQuit Settings" />
           <a className="stage-link" href="#demo">Watch the demo <ArrowDown size={15} aria-hidden="true" /></a>
         </div>
       </div>
@@ -60,7 +60,7 @@ function Features() {
       </div>
       <div className="feature-grid">
         <a className="screenshot-stage app-frame" data-visual href={media('compact.webp')} aria-label="View the minimized QuickQuit Settings screenshot">
-          <img src={media('compact.webp')} alt="Minimized QuickQuit Settings showing the app search field, Keep Open checkboxes and Finder window preference" width="972" height="1276" loading="lazy" decoding="async" data-source="QuickQuit" data-subject="QuickQuit compact Settings" />
+          <img src={media('compact.webp')} srcSet={`${media('compact-486.webp')} 486w, ${media('compact.webp')} 972w`} sizes="(max-width: 400px) 305px, 380px" alt="Minimized QuickQuit Settings showing the app search field, Keep Open checkboxes and Finder window preference" width="972" height="1276" loading="lazy" decoding="async" data-source="QuickQuit" data-subject="QuickQuit compact Settings" />
         </a>
         <ul className="feature-list">
           {features.map(([Icon, title, description]) => <li key={title}>
@@ -97,7 +97,7 @@ const steps = [
   ['Install QuickQuit', 'The installer builds the Swift app and starts it in your desktop session.'],
   ['Press Control + Shift + Q', 'The shortcut works globally while QuickQuit is running.'],
   ['Dock apps receive a quit request', 'Each app handles Quit normally. Apps with unsaved work can ask you to save, discard, or cancel.'],
-  ['Keep Open apps stay running', 'Finder, the Dock, essential system apps and menu bar utilities are outside the quit list.'],
+  ['Keep Open apps stay running', 'Finder, the Dock and essential system apps are outside the quit list. Menu bar apps stay open unless you turn on Also quit background apps.'],
 ]
 
 function Workflow() {
@@ -148,7 +148,7 @@ function Internals() {
         <SwiftCode />
         <dl className="technical-list">
           <div><dt>Carbon hotkey</dt><dd><code>RegisterEventHotKey</code> binds Control + Shift to the physical ANSI Q key.</dd></div>
-          <div><dt>Quit policy</dt><dd>Only regular apps qualify. QuickQuit skips itself, system exclusions and the Keep Open bundle IDs.</dd></div>
+          <div><dt>Quit policy</dt><dd>Regular apps qualify, plus eligible background apps when that option is on. QuickQuit skips itself, system exclusions and the Keep Open bundle IDs.</dd></div>
           <div><dt>LaunchAgent</dt><dd>The installer sets <code>RunAtLoad</code> and <code>KeepAlive</code> for the current user.</dd></div>
           <div><dt>Package runtime</dt><dd>The CLI prefers compatible Bun and falls back to Node.js. The app itself runs in Swift.</dd></div>
         </dl>
@@ -317,7 +317,7 @@ const maintainers = [
   { name: 'Md Afanul Haque', url: 'https://github.com/md786-dotcom' },
 ]
 
-// The repository's top level at release v1.3.0, folders first as GitHub lists them.
+// The repository's top level at release v1.4.0, folders first as GitHub lists them.
 const repoFiles = [
   ['Sources', true], ['Tests', true], ['Tools', true], ['assets', true], ['bin', true], ['lib', true], ['scripts', true],
   ['build.sh'], ['test.sh'], ['package.json'], ['Install QuickQuit.command'], ['Uninstall QuickQuit.command'],
@@ -341,8 +341,8 @@ function Project() {
           <ProjectStats />
         </div>
         <dl className="project-details">
-          <div><dt>Latest GitHub release</dt><dd><ExternalLink href={release}>v1.3.0</ExternalLink></dd></div>
-          <div><dt>npm package</dt><dd><ExternalLink href={packageUrl}>quickquit 1.3.0</ExternalLink></dd></div>
+          <div><dt>Latest GitHub release</dt><dd><ExternalLink href={release}>v1.4.0</ExternalLink></dd></div>
+          <div><dt>npm package</dt><dd><ExternalLink href={packageUrl}>quickquit 1.4.0</ExternalLink></dd></div>
           <div><dt>License</dt><dd><ExternalLink href={license}>MIT</ExternalLink></dd></div>
           <div id="project-team"><dt>Owner</dt><dd><ExternalLink href="https://github.com/choudharyjayesh668">Jayesh Choudhary</ExternalLink></dd></div>
           <div>
@@ -362,7 +362,7 @@ function Questions() {
     <div className="wrap faq-grid">
       <div className="section-head"><h2 id="faq-title">Common questions.</h2>
         <p>For installation issues and bug reports, see the project’s support guide.</p>
-        <div className="faq-app"><img src={media('icon.png')} width="56" height="56" alt="" loading="lazy" /><p><strong>QuickQuit 1.3.0</strong> macOS 13 or later · MIT license</p></div>
+        <div className="faq-app"><img src={media('icon-112.webp')} width="56" height="56" alt="" loading="lazy" /><p><strong>QuickQuit 1.4.0</strong> macOS 13 or later · MIT license</p></div>
         <div className="faq-actions"><InstallLink /><ExternalLink href={support}>Get support</ExternalLink></div>
       </div>
       <div className="faq-list">
@@ -396,7 +396,7 @@ function Footer() {
   </footer>
 }
 
-function App() {
+export function App() {
   useEffect(() => {
     for (const module of ['motion.js', 'moments/moments.js']) {
       const src = import.meta.env.BASE_URL + 'taste/' + module
@@ -439,4 +439,11 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
+export const app = <StrictMode><App /></StrictMode>
+
+// The build prerenders the page into #root (scripts/prerender.mjs); the dev server serves it empty.
+if (typeof document !== 'undefined') {
+  const root = document.getElementById('root')
+  if (root.firstElementChild) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}

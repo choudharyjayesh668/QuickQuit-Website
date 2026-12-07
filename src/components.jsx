@@ -7,7 +7,7 @@ import { methods, repository, sourceZip } from './product'
 export const media = name => import.meta.env.BASE_URL + 'media/' + name
 
 export function Brand({ lazy = false }) {
-  return <a href="#top" className="brand"><img src={media('icon.png')} width="36" height="36" alt="" loading={lazy ? "lazy" : undefined} />QuickQuit</a>
+  return <a href="#top" className="brand"><img src={media('icon-112.webp')} width="36" height="36" alt="" loading={lazy ? "lazy" : undefined} />QuickQuit</a>
 }
 
 export function InstallLink() {
@@ -20,8 +20,10 @@ export function ExternalLink({ href, children, className = '' }) {
 
 export function Header() {
   const [open, setOpen] = useState(false)
-  const [lightTheme, setLightTheme] = useState(() => document.documentElement.dataset.theme === 'light')
+  const [lightTheme, setLightTheme] = useState(false)
   const toggle = useRef(null)
+  // Read after hydration so the prerendered markup (dark) matches on first render.
+  useEffect(() => setLightTheme(document.documentElement.dataset.theme === 'light'), [])
 
   function toggleTheme() {
     const next = lightTheme ? 'dark' : 'light'

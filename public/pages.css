@@ -8,3 +8,4 @@ h2 { font-size: 1.25rem; margin-top: 2rem; }
 a { color: var(--accent); }
 footer { color: var(--muted); font-size: .9375rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.updated { color: var(--muted); font-size: .9375rem; margin-top: -.5rem; }

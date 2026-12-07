@@ -645,7 +645,8 @@ h3 { font-size: 19px; line-height: 1.24; letter-spacing: -.025em; font-weight: 6
   .hero-stage { height: 160px; }
   .hero-window { max-height: 108px; }
 }
-@media (max-width: 370px) {
+/* Below 400px the brand, theme toggle and Install button don't fit one row; the hero's Install button stays above the fold. */
+@media (max-width: 400px) {
   .nav-actions .btn { display: none; }
 }
 @media (max-width: 350px) {
