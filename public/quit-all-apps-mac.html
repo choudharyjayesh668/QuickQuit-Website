@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-type="software" data-motion>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <title>How to Quit All Apps on a Mac — QuickQuit</title>
+    <meta name="description" content="Quit your Mac’s open apps with Control + Shift + Q, keep selected apps running, and handle unsaved work with the usual macOS save dialogs.">
+    <link rel="canonical" href="https://www.quickquit.site/quit-all-apps-mac">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How to Quit All Apps on a Mac">
+    <meta property="og:description" content="Quit open Mac apps with one shortcut and keep the apps you choose running.">
+    <meta property="og:url" content="https://www.quickquit.site/quit-all-apps-mac">
+    <meta property="og:image" content="https://www.quickquit.site/media/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.quickquit.site/quit-all-apps-mac#webpage", "url": "https://www.quickquit.site/quit-all-apps-mac", "name": "How to Quit All Apps on a Mac", "about": {"@id": "https://www.quickquit.site/#software"}, "isPartOf": {"@id": "https://www.quickquit.site/#website"}}</script>
+    <link rel="icon" type="image/png" href="/media/icon.png?v=2">
+    <link rel="stylesheet" href="/pages.css">
+    <link rel="stylesheet" href="/taste/motion.css">
+  </head>
+  <body class="guide">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header><a href="/"><img src="/media/icon-112.webp" width="32" height="32" alt="">QuickQuit</a></header>
+    <main id="content">
+      <article>
+        <section class="guide-intro" aria-labelledby="guide-title">
+          <h1 id="guide-title">How to quit all apps on a Mac</h1>
+          <p>Press <kbd>Control</kbd> + <kbd>Shift</kbd> + <kbd>Q</kbd> with QuickQuit running. It asks each eligible Dock app to quit. Apps handle unsaved work with their usual save dialogs, and anything on your Keep Open list stays running.</p>
+          <a class="guide-action btn" href="/#installation">Install QuickQuit <span aria-hidden="true">↗</span></a>
+        </section>
+        <section aria-labelledby="setup">
+          <h2 id="setup">Set up the shortcut</h2>
+          <p>QuickQuit runs on macOS 13 Ventura or later on Apple silicon and Intel. Installation builds the app on your Mac and needs Apple Command Line Tools with Swift 6.</p>
+          <ol>
+            <li>Install QuickQuit with <a href="/#installation">npm, Bun, Git, or the source ZIP</a>.</li>
+            <li>Open Settings from QuickQuit’s Dock menu. Search for apps you want to leave running and check their boxes in Keep Open.</li>
+            <li>Press Control + Shift + Q. If an app prompts you about unsaved work, choose whether to save, discard, or cancel.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="settings">
+          <h2 id="settings">Finder windows and background apps</h2>
+          <p>Finder stays running. Enable <strong>Also close Finder windows</strong> in Settings to close its windows with the shortcut. macOS asks for Automation permission the first time QuickQuit tries to close them.</p>
+          <p>Menu bar apps stay open by default. To include eligible menu bar apps, turn on <strong>Also quit background apps</strong>. Add any sync tools, password managers, or other utilities you rely on to Keep Open first.</p>
+        </section>
+        <section aria-labelledby="built-in">
+          <h2 id="built-in">Built-in Mac shortcuts</h2>
+          <p><kbd>Command</kbd> + <kbd>Q</kbd> quits the current app. Use <kbd>Command</kbd> + <kbd>Tab</kbd> to switch apps and repeat. The red window button closes a window and can leave the app running.</p>
+          <p>For a frozen app, use <a href="https://support.apple.com/en-us/102586">Apple’s Force Quit window</a> with Option + Command + Esc. Force-quitting can lose unsaved work. QuickQuit sends normal quit requests.</p>
+          <p>See <a href="/alternatives">other ways to quit multiple Mac apps</a>.</p>
+        </section>
+      </article>
+    </main>
+    <footer><nav aria-label="Site pages"><a href="/">Home</a><a href="/alternatives">Alternatives</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav></footer>
+  </body>
+</html>

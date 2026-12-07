@@ -40,6 +40,8 @@ npm needs Node.js 18 or newer. Bun (1.4.5 or newer): `bun add -g quickquit --ign
 ## Links
 
 - [Website](https://www.quickquit.site/)
+- [How to quit all apps on a Mac](https://www.quickquit.site/quit-all-apps-mac)
+- [QuickQuit alternatives](https://www.quickquit.site/alternatives)
 - [Source code](https://github.com/choudharyjayesh668/QuickQuit)
 - [README](https://github.com/choudharyjayesh668/QuickQuit/blob/main/README.md)
 - [npm package](https://www.npmjs.com/package/quickquit)

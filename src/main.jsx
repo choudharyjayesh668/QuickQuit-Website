@@ -378,6 +378,7 @@ function Questions() {
 const footerLinks = [
   ['Documentation', documentation], ['Releases', repository + '/releases'], ['License', license],
   ['Support', support], ['Contribute', contributing], ['Security', security], ['Project team', '#project-team'],
+  ['How to quit apps', '/quit-all-apps-mac'], ['Alternatives', '/alternatives'],
   ['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy'],
 ]
 
