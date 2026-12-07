@@ -3,6 +3,7 @@ import '@fontsource/jetbrains-mono/latin-400.css'
 import './styles.css'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import {
   AppWindow, ArrowDown, ArrowUpRight, CodeXml, Download, FileText, Folder,
   Laptop, ListFilter, LockKeyhole, Plus, Power, Star,
@@ -434,6 +435,7 @@ function App() {
       <Questions />
     </main>
     <Footer />
+    <Analytics />
   </>
 }
 
