@@ -35,7 +35,7 @@ Bun: `bun add -g quickquit --ignore-scripts && quickquit install`. From source: 
 
 ## Links
 
-- [Website](https://quickquit.site/)
+- [Website](https://www.quickquit.site/)
 - [Source code](https://github.com/choudharyjayesh668/QuickQuit)
 - [README](https://github.com/choudharyjayesh668/QuickQuit/blob/main/README.md)
 - [npm package](https://www.npmjs.com/package/quickquit)

@@ -377,6 +377,7 @@ function Questions() {
 const footerLinks = [
   ['Documentation', documentation], ['Releases', repository + '/releases'], ['License', license],
   ['Support', support], ['Contribute', contributing], ['Security', security], ['Project team', '#project-team'],
+  ['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy'],
 ]
 
 function Footer() {

@@ -1,20 +1,9 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "destination": "/llms.txt"
-    }
-  ],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/",
       "headers": [{ "key": "Vary", "value": "Accept" }]
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     }
   ]
 }
