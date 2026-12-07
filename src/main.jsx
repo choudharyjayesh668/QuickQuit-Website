@@ -4,6 +4,7 @@ import './styles.css'
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { Analytics } from '@vercel/analytics/react'
+import { injectSpeedInsights } from '@vercel/speed-insights'
 import {
   AppWindow, ArrowDown, ArrowUpRight, CodeXml, Download, FileText, Folder,
   Laptop, ListFilter, LockKeyhole, Plus, Power, Star,
@@ -441,6 +442,11 @@ export function App() {
 }
 
 export const app = <StrictMode><App /></StrictMode>
+
+// Initialize Vercel Speed Insights
+if (typeof document !== 'undefined') {
+  injectSpeedInsights()
+}
 
 // The build prerenders the page into #root (scripts/prerender.mjs); the dev server serves it empty.
 if (typeof document !== 'undefined') {
