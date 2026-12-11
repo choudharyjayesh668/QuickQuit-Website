@@ -130,6 +130,7 @@ const commandLabels = [
 
 export function Installation() {
   const [active, setActive] = useState(0)
+  const isDmg = methods[active].id === 'dmg'
   const tabs = useRef([])
 
   function onTabKey(event, index) {
@@ -179,9 +180,11 @@ export function Installation() {
         </div>)}
       </div>
       <div className="install-notes">
-        {methods[active].id !== 'dmg' && <p><strong>Build tools</strong> Check with <code>swift --version</code>. To get the tools, run <code>xcode-select --install</code>. Full Xcode is optional.</p>}
+        {!isDmg && <p><strong>Build tools</strong> Check with <code>swift --version</code>. To get the tools, run <code>xcode-select --install</code>. Full Xcode is optional.</p>}
         <p><strong>Signing and permissions</strong> QuickQuit is ad-hoc signed, not Developer ID signed or notarized. The DMG holds a prebuilt app; the other methods build it from source. Only the optional Finder window feature asks for Automation permission.</p>
-        <p><strong>Updates and removal</strong> Run <code>quickquit install</code> if npm skips setup after an update. Uninstalling the app also removes its LaunchAgent and preferences.</p>
+        {isDmg
+          ? <p><strong>Updates</strong> Download the newer disk image and replace the app in your Applications folder.</p>
+          : <p><strong>Updates and removal</strong> Run <code>quickquit install</code> if npm skips setup after an update. Uninstalling the app also removes its LaunchAgent and preferences.</p>}
       </div>
     </div>
   </section>
