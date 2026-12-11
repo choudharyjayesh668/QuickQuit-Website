@@ -1,7 +1,6 @@
 export const repository = 'https://github.com/choudharyjayesh668/QuickQuit'
 export const packageUrl = 'https://www.npmjs.com/package/quickquit'
 export const release = repository + '/releases/tag/v1.4.0'
-export const downloadDmg = repository + '/releases/latest/download/QuickQuit.dmg'
 export const documentation = repository + '/blob/main/README.md'
 export const security = repository + '/blob/main/SECURITY.md'
 export const license = repository + '/blob/main/LICENSE'
@@ -22,16 +21,6 @@ export const methods = [
     verify: 'quickquit status',
     update: 'npm install -g quickquit@latest',
     uninstall: 'quickquit uninstall\nnpm uninstall -g quickquit',
-  },
-  {
-    id: 'dmg',
-    label: 'DMG',
-    download: downloadDmg,
-    prerequisite: 'Download the disk image, open it and move QuickQuit to your Applications folder. macOS 13 or newer, Apple silicon or Intel. No Terminal, Node.js or Swift needed.',
-    notes: [
-      ['First launch', 'QuickQuit is ad-hoc signed and not notarized, so macOS blocks the first launch and says it cannot check QuickQuit for malicious software. That is not a damaged download: the app is signed, just not by Apple. On macOS 15 or newer, click Done on that alert (not Move to Bin), then open System Settings, go to Privacy & Security, scroll to Security and click Open Anyway, and click Open when the warning reappears. On macOS 13 and 14, Control-click QuickQuit, choose Open, then click Open again. macOS remembers the exception, so later launches are a normal double-click.'],
-      ['Remove', 'Quit QuickQuit, then drag it from your Applications folder to the Trash.'],
-    ],
   },
   {
     id: 'bun',
@@ -71,7 +60,7 @@ export const faq = [
   ['Why does Finder remain open?', 'QuickQuit excludes Finder, the Dock, SystemUIServer and loginwindow. The optional Finder setting closes only its windows. Menu bar and background apps stay open unless you turn on Also quit background apps, which is off by default and respects Keep Open.'],
   ['Does it start automatically at login?', 'Yes. The installer loads a per-user LaunchAgent that starts QuickQuit at login and relaunches it after it exits. macOS may show a Background Items Added notification.'],
   ['How do I uninstall it?', 'Run quickquit uninstall before removing the npm or Bun package. For a source install, run Uninstall QuickQuit.command. The uninstaller removes the app, LaunchAgent and saved preferences.'],
-  ['Why might macOS warn about developer verification?', 'QuickQuit uses an ad-hoc signature. It has no Developer ID signature or notarization. macOS may warn the first time you open the downloaded DMG, the ZIP installer or the built app.'],
+  ['Why might macOS warn about developer verification?', 'The local app build uses an ad-hoc signature. It has no Developer ID signature or notarization. macOS may warn when you open the installer from the downloaded ZIP.'],
   ['Does QuickQuit collect data?', 'QuickQuit has no analytics. Settings stay in local preferences. Check for Updates contacts GitHub only when you click it, and downloading the offered update takes a separate confirmation.'],
 ]
 
