@@ -130,7 +130,6 @@ const commandLabels = [
 
 export function Installation() {
   const [active, setActive] = useState(0)
-  const isDmg = methods[active].id === 'dmg'
   const tabs = useRef([])
 
   function onTabKey(event, index) {
@@ -152,7 +151,7 @@ export function Installation() {
     <div className="wrap">
       <div className="section-head split">
         <h2 id="installation-title">Install QuickQuit</h2>
-        <p>The DMG installs a prebuilt app. The other methods build the Swift app on your Mac, and need macOS 13 or later, a desktop login and Apple Command Line Tools with Swift 6.</p>
+        <p>Each method builds the Swift app on your Mac. You’ll need macOS 13 or later, a desktop login and Apple Command Line Tools with Swift 6.</p>
       </div>
       <div className="install-console" data-visual data-ui>
         <div className="install-tabs" aria-label="Installation methods" role="tablist" data-motion-on-view
@@ -165,26 +164,21 @@ export function Installation() {
         {methods.map((method, index) => <div className="install-panel" id={'panel-' + method.id}
           key={method.id} role="tabpanel" tabIndex={0} aria-labelledby={'tab-' + method.id} hidden={active !== index}>
           <div className="install-main">
-            <div><h3>{method.download ? 'Download the DMG' : 'Install with ' + method.label}</h3><p>{method.prerequisite}</p></div>
-            {method.download && <ExternalLink href={method.download}>Download QuickQuit.dmg</ExternalLink>}
+            <div><h3>Install with {method.label}</h3><p>{method.prerequisite}</p></div>
             {method.id === 'zip' && <ExternalLink href={sourceZip}>Download source ZIP</ExternalLink>}
-            {method.install && <Command value={method.install} />}
+            <Command value={method.install} />
           </div>
           <div className="install-maintenance">
-            {method.notes
-              ? method.notes.map(([label, text]) => <div key={label}><h3>{label}</h3><p>{text}</p></div>)
-              : commandLabels.map(([id, label]) => <div key={id}>
-                <h3>{label}</h3><Command value={method[id]} label={label + ' command'} />
-              </div>)}
+            {commandLabels.map(([id, label]) => <div key={id}>
+              <h3>{label}</h3><Command value={method[id]} label={label + ' command'} />
+            </div>)}
           </div>
         </div>)}
       </div>
       <div className="install-notes">
-        {!isDmg && <p><strong>Build tools</strong> Check with <code>swift --version</code>. To get the tools, run <code>xcode-select --install</code>. Full Xcode is optional.</p>}
-        <p><strong>Signing and permissions</strong> QuickQuit is ad-hoc signed, not Developer ID signed or notarized. The DMG holds a prebuilt app; the other methods build it from source. Only the optional Finder window feature asks for Automation permission.</p>
-        {isDmg
-          ? <p><strong>Updates</strong> Download the newer disk image and replace the app in your Applications folder.</p>
-          : <p><strong>Updates and removal</strong> Run <code>quickquit install</code> if npm skips setup after an update. Uninstalling the app also removes its LaunchAgent and preferences.</p>}
+        <p><strong>Build tools</strong> Check with <code>swift --version</code>. To get the tools, run <code>xcode-select --install</code>. Full Xcode is optional.</p>
+        <p><strong>Signing and permissions</strong> QuickQuit is ad-hoc signed locally and ships as source. There’s no notarized installer. Only the optional Finder window feature asks for Automation permission.</p>
+        <p><strong>Updates and removal</strong> Run <code>quickquit install</code> if npm skips setup after an update. Uninstalling the app also removes its LaunchAgent and preferences.</p>
       </div>
     </div>
   </section>
