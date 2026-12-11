@@ -29,7 +29,7 @@ export const methods = [
     download: downloadDmg,
     prerequisite: 'Download the disk image, open it and move QuickQuit to your Applications folder. macOS 13 or newer, Apple silicon or Intel. No Terminal, Node.js or Swift needed.',
     notes: [
-      ['First launch', 'QuickQuit is ad-hoc signed and not notarized, so macOS warns the first time you open it. Open System Settings, go to Privacy & Security, scroll to Security and click Open Anyway. On macOS 13 and 14, Control-click QuickQuit, choose Open, then click Open again.'],
+      ['First launch', 'QuickQuit is ad-hoc signed and not notarized, so macOS blocks the first launch and says it cannot check QuickQuit for malicious software. That is not a damaged download: the app is signed, just not by Apple. On macOS 15 or newer, click Done on that alert (not Move to Bin), then open System Settings, go to Privacy & Security, scroll to Security and click Open Anyway, and click Open when the warning reappears. On macOS 13 and 14, Control-click QuickQuit, choose Open, then click Open again. macOS remembers the exception, so later launches are a normal double-click.'],
       ['Remove', 'Quit QuickQuit, then drag it from your Applications folder to the Trash.'],
     ],
   },
